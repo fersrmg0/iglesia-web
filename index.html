@@ -251,6 +251,7 @@
                         <div class="flex gap-2 text-xs font-semibold" id="partesTabs"></div>
                     </div>
                     <div id="videoBox" class="relative w-full rounded-3xl overflow-hidden bg-marine-dark shadow-xl border border-marine/20" style="aspect-ratio:16/9"></div>
+                    <p id="videoTexto" class="mt-4 text-gray-700 text-sm sm:text-base leading-relaxed"></p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5" id="partesCards"></div>
                 </div>
             </div>
@@ -1039,7 +1040,7 @@
         /* ---------------- 4b. VIDEOS DE LA HISTORIA ----------------
            Para poner un video: escribe el enlace de YouTube (o el nombre del archivo .mp4) entre las comillas. */
         const VIDEOS = [
-            { parte: 'Parte 1', titulo: 'Cómo comenzó todo', url: '' },
+            { parte: 'Parte 1', titulo: 'Cómo comenzó todo', url: 'historia-parte-1.mp4', poster: 'historia-parte-1.jpg', texto: 'Una familia llega al Reino Unido, lejos de su tierra, y decide poner a Dios en el centro de todo. Así comenzó este camino de fe.' },
             { parte: 'Parte 2', titulo: 'Próximamente', url: '' },
             { parte: 'Parte 3', titulo: 'Próximamente', url: '' }
         ];
@@ -1056,7 +1057,7 @@
             if (id) {
                 box.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${v.parte}: ${v.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
             } else if (/\.mp4$/i.test(v.url)) {
-                box.innerHTML = `<video class="absolute inset-0 w-full h-full bg-black" src="${v.url}" controls playsinline preload="metadata"></video>`;
+                box.innerHTML = `<video class="absolute inset-0 w-full h-full bg-black" src="${v.url}" ${v.poster ? `poster="${v.poster}"` : ''} controls playsinline preload="metadata"></video>`;
             } else {
                 box.innerHTML = `<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-marine to-marine-deep">
                     <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-full btn-gold flex items-center justify-center shadow-xl mb-4">
@@ -1067,6 +1068,8 @@
                     <p class="text-cream/75 text-sm mt-2 max-w-sm">${i === 0 ? 'Muy pronto podrás ver aquí el video de nuestra historia.' : 'Estamos preparando esta parte de nuestra historia.'}</p>
                 </div>`;
             }
+            const vt = document.getElementById('videoTexto');
+            vt.innerHTML = v.texto ? `<b class="text-marine-dark">${v.parte}: ${v.titulo}.</b> ${v.texto}` : '';
             document.querySelectorAll('[data-parte]').forEach(b => {
                 const on = +b.dataset.parte === i;
                 b.classList.toggle('ring-2', on);
